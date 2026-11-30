@@ -3,9 +3,6 @@
 // PARTE B - B2: IMPORTAR LOS MÓDULOS
 // ==========================================
 
-// Importamos los datos originales de las recetas.
-import { datosRecetas } from "./datos.js";
-
 // Importamos nuestra clase Receta.
 import { Receta } from "./receta.js";
 
@@ -22,13 +19,13 @@ import {
 
 
 /* ==========================================
-   SPRINT 2 - SESIÓN 16
-   RETO 2 - PARTE B3
-   LA INTERFAZ UTILIZA LA CLASE GESTORA
+   SPRINT 2 - SESIÓN 18
+   RETO 2 - PARTE B2
+   CARGAR LOS DATOS DESDE JSON
 ========================================== */
 
-// Creamos el recetario a partir de los datos originales.
-const recetario = Recetario.desdeDatos(datosRecetas);
+// Creamos el recetario cuando lleguen los datos.
+let recetario = null;
 
 
 /* ==========================================
@@ -350,5 +347,22 @@ botonAnadir.addEventListener("click", () => {
 });
 
 
-// Mostramos las recetas y las estadísticas al iniciar la página.
-actualizar();
+// B2
+// Utilizamos fetch para solicitar el fichero JSON y cargar las recetas.
+// fetch devuelve una promesa y el programa sigue ejecutándose.
+fetch("datos/recetas.json")
+
+    // El primer then recibe la respuesta y la convierte a formato JSON.
+    .then((respuesta) => respuesta.json())
+
+    // El segundo then recibe los datos ya convertidos.
+    .then((lista) => {
+
+        // Los datos solo están disponibles aquí o en funciones llamadas desde aquí.
+
+        // Creamos el recetario con los datos recibidos.
+        recetario = Recetario.desdeDatos(lista);
+
+        // Mostramos las recetas y las estadísticas.
+        actualizar();
+    });
