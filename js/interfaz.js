@@ -150,6 +150,11 @@ let criterio = "ninguno";
 // Actualizamos las recetas que aparecen en la página.
 function actualizar() {
 
+    // B3 Comprobamos si los datos ya han llegado.
+    if (recetario === null) {
+        return; // Los datos todavía no han llegado.
+    }
+
     // Primero buscamos las recetas que coinciden.
     const encontradas = recetario.buscar(textoBuscado);
 
@@ -281,6 +286,11 @@ const botonAnadir = document.querySelector("#anadirReceta");
 
 // Escuchamos el evento click del botón.
 botonAnadir.addEventListener("click", () => {
+
+    // B3 Comprobamos si los datos ya han llegado.
+    if (recetario === null) {
+        return; // Los datos todavía no han llegado.
+    }
 
     // Recogemos los datos escritos en el formulario.
     const nombre = document.querySelector("#nuevoNombre").value.trim();
