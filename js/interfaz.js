@@ -27,6 +27,9 @@ import {
 // Creamos el recetario cuando lleguen los datos.
 let recetario = null;
 
+// Buscamos el elemento donde mostraremos el estado de la carga.
+const estadoCarga = document.querySelector("#estadoCarga");
+
 
 /* ==========================================
    SPRINT 2 - SESIÓN 15
@@ -357,22 +360,57 @@ botonAnadir.addEventListener("click", () => {
 });
 
 
-// B2
-// Utilizamos fetch para solicitar el fichero JSON y cargar las recetas.
-// fetch devuelve una promesa y el programa sigue ejecutándose.
-fetch("datos/recetas.json")
+// ==========================================
+// SPRINT 2 - SESIÓN 19
+// PARTE B - B2: CARGA CON ASYNC/AWAIT
+// ==========================================
 
-    // El primer then recibe la respuesta y la convierte a formato JSON.
-    .then((respuesta) => respuesta.json())
+// B2 - Carga de recetas con async/await.
 
-    // El segundo then recibe los datos ya convertidos.
-    .then((lista) => {
+// Cargamos las recetas desde el fichero JSON.
+async function cargarRecetas() {
 
-        // Los datos solo están disponibles aquí o en funciones llamadas desde aquí.
+    // Solicitamos el fichero JSON y esperamos la respuesta.
+    const respuesta = await fetch("datos/recetas.json");
 
-        // Creamos el recetario con los datos recibidos.
+    // Comprobamos si la respuesta ha sido correcta.
+    if (!respuesta.ok) {
+
+        // Lanzamos un error si el fichero no se ha podido cargar.
+        throw new Error("Error " + respuesta.status);
+    }
+
+    // Convertimos la respuesta a JSON y devolvemos los datos.
+    return await respuesta.json();
+}
+
+
+// Iniciamos la carga de las recetas.
+async function iniciar() {
+
+    // Avisamos al usuario de que estamos cargando las recetas.
+    estadoCarga.textContent = "Cargando...";
+
+    try {
+
+        // Esperamos a que se carguen las recetas.
+        const lista = await cargarRecetas();
+
+        // Creamos nuestro recetario a partir de los datos recibidos.
         recetario = Recetario.desdeDatos(lista);
 
-        // Mostramos las recetas y las estadísticas.
+        // Quitamos el aviso cuando termina la carga.
+        estadoCarga.textContent = "";
+
+        // Actualizamos la página con las recetas.
         actualizar();
-    });
+
+    } catch (error) {
+
+        // Mostramos un mensaje si ocurre algún error durante la carga.
+        estadoCarga.textContent = "No se pudieron cargar las recetas.";
+    }
+}
+
+// Ejecutamos la carga inicial.
+iniciar();
