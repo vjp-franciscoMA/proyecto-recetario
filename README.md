@@ -44,7 +44,7 @@ Hemos realizado las siguientes tareas:
 - Crear la estructura de la página web con HTML.
 - Aplicar estilos CSS para organizar y dar formato a las tarjetas de recetas.
 - Mostrar las recetas en la página mediante tarjetas creadas con JavaScript y el DOM.
-- Mostrar estadísticas del recetario, como el tiempo total, el tiempo medio y la receta que más tarda.
+- Mostrar estadísticas del recetario.
 - Incorporar un buscador que permite encontrar recetas por su nombre sin distinguir entre mayúsculas y minúsculas.
 - Ordenar las recetas alfabéticamente, por tiempo de preparación y por fecha, de más recientes a más antiguas.
 - Actualizar el listado de recetas cuando realizamos una búsqueda o cambiamos el criterio de ordenación.
@@ -58,25 +58,107 @@ Hemos realizado las siguientes tareas:
 - Asignar automáticamente un nuevo ID a cada receta añadida.
 - Actualizar el listado y las estadísticas después de añadir una receta.
 
+## Trabajo realizado en el Sprint 2
+
+Durante este sprint hemos reorganizado el código del proyecto y añadido nuevas funcionalidades utilizando módulos, clases, métodos de array y datos externos.
+
+Hemos realizado las siguientes tareas:
+
+- Dividir el código JavaScript en diferentes módulos, utilizando `export` e `import`.
+- Cargar únicamente el módulo `interfaz.js` desde el HTML mediante `type="module"`.
+- Crear la clase `Receta` para representar cada receta del recetario.
+- Añadir un constructor que recibe un objeto con los datos de cada receta.
+- Incorporar un getter y un setter para el tiempo de preparación, validando que sea un número mayor que cero.
+- Añadir los métodos `tiempoTexto()`, `descripcion()` y `esReciente()` para trabajar con los datos de cada receta.
+- Crear la clase `Recetario` para gestionar la colección de recetas.
+- Incorporar métodos para añadir, eliminar, buscar y listar recetas.
+- Utilizar el método estático `desdeDatos()` para crear las instancias de `Receta` a partir de los datos recibidos.
+- Documentar las clases y sus métodos mediante comentarios JSDoc.
+- Calcular las estadísticas utilizando los métodos `map()`, `filter()` y `reduce()`, evitando los bucles `for` en estos cálculos.
+- Mostrar en la página un panel con el tiempo total, el tiempo medio y el número de recetas fáciles.
+- Trasladar los datos iniciales a un fichero JSON.
+- Cargar las recetas mediante `fetch()` y utilizar `async/await` y `try/catch` para controlar la carga.
+- Mostrar un aviso de carga mientras esperamos los datos y un mensaje de error si no se pueden cargar.
+- Mantener las funcionalidades del Sprint 1, como el buscador, la ordenación, las cookies, el formulario y las estadísticas.
+
+## Estructura del proyecto
+
+La estructura principal del proyecto es:
+
+```text
+proyecto-recetario/
+│
+├── css/
+│   └── estilos.css
+│
+├── datos/
+│   └── recetas.json
+│
+├── js/
+│   ├── interfaz.js
+│   ├── logica.js
+│   ├── receta.js
+│   └── recetario.js
+│
+├── index.html
+└── README.md
+```
+
+### ¿Qué contiene cada archivo?
+
+**index.html**
+
+Contiene la estructura HTML de la página, los controles del buscador, los botones de ordenación, el formulario y los espacios donde se muestran las recetas y las estadísticas. También carga el módulo `js/interfaz.js`.
+
+**css/estilos.css**
+
+Contiene los estilos CSS utilizados para dar formato a la página, las tarjetas de recetas, el formulario y los diferentes elementos de la aplicación.
+
+**js/interfaz.js**
+
+Contiene todo lo relacionado con la página: seleccionar elementos del DOM, crear y mostrar las tarjetas, escuchar los eventos, gestionar el buscador, la ordenación, las cookies y el formulario.
+
+También se encarga de cargar los datos del fichero JSON mediante `fetch()` y de mostrar los avisos de carga y error.
+
+**js/logica.js**
+
+Contiene las funciones reutilizables que trabajan con los datos sin modificar directamente la página.
+
+Incluye funciones para buscar, añadir y ordenar recetas, trabajar con fechas y validar los nombres, además de las constantes utilizadas por el proyecto.
+
+**js/receta.js**
+
+Contiene la clase `Receta`, que representa cada receta mediante sus propiedades y métodos.
+
+Incluye el constructor, el getter y setter del tiempo de preparación, el método `tiempoTexto`, el método `descripcion` y el método `esReciente`.
+
+**js/recetario.js**
+
+Contiene la clase `Recetario`, que gestiona la colección de instancias de `Receta`.
+
+Incluye el método estático `desdeDatos()`, el getter `total` y los métodos `listar()`, `anadir()`, `eliminar()`, `buscar()` y `estadisticas()`.
+
+**datos/recetas.json**
+
+Contiene los datos iniciales de las nueve recetas en formato JSON. Estos datos se cargan al abrir la página mediante `fetch()`.
+
 ## ¿Cómo se ejecuta?
 
 1. Descargar o clonar el repositorio.
 2. Abrir el proyecto con Visual Studio Code.
 3. Ejecutar el archivo `index.html` mediante Live Server.
 4. Utilizar el buscador, los botones de ordenación y el formulario para gestionar las recetas.
-5. Abrir las herramientas de desarrollador del navegador con `F12` y entrar en la pestaña **Consola** para consultar los mensajes y resultados de las pruebas.
+5. Abrir las herramientas de desarrollador del navegador con `F12` para consultar la consola y comprobar las peticiones del fichero JSON en la pestaña Network.
 
-La estructura principal del proyecto es:
-
-- `index.html`: estructura de la página web.
-- `css/estilos.css`: estilos de la aplicación.
-- `js/app.js`: código JavaScript y funcionalidades del recetario.
+Es necesario utilizar Live Server para que los módulos JavaScript y la carga del fichero JSON funcionen correctamente.
 
 ## Consideraciones sobre los datos
 
+Los datos iniciales de las recetas se encuentran en `datos/recetas.json` y se cargan mediante `fetch()` cuando se abre la página.
+
 El último criterio de ordenación seleccionado se guarda mediante una cookie durante 30 días, por lo que se mantiene al volver a abrir la aplicación.
 
-Las recetas añadidas mediante el formulario se guardan en el array de JavaScript mientras la página está abierta. Actualmente, no se almacenan de forma permanente, por lo que al recargar la página vuelven a aparecer las recetas iniciales.
+Las recetas añadidas mediante el formulario se guardan en la colección que gestiona la clase `Recetario` mientras la página está abierta. Actualmente, no se almacenan de forma permanente, por lo que al recargar la página vuelven a aparecer las recetas iniciales del fichero JSON.
 
 ## Reparto del trabajo
 
@@ -106,6 +188,20 @@ El proyecto se ha realizado en pareja entre Francisco Montero Acosta y Enrique M
 - Desarrollo de la validación del nombre de las recetas mediante expresiones regulares.
 - Incorporación del formulario para añadir nuevas recetas y actualización del listado y las estadísticas.
 
+**Sprint 2:**
+
+- Creación de los archivos JavaScript y organización del proyecto en módulos.
+- Incorporación de `export` e `import` para comunicar los módulos.
+- Renombrado del array inicial de recetas.
+- Creación de la colección de instancias de la clase `Receta`.
+- Participación en la creación de la clase gestora y su integración con la interfaz.
+- Incorporación del método estático `desdeDatos()`.
+- Corrección del funcionamiento de las cookies.
+- Desarrollo del método `estadisticas()` y actualización de las estadísticas.
+- Creación del fichero `datos/recetas.json`.
+- Comprobación de que la página no se rompa mientras espera la carga de los datos.
+- Incorporación de la carga de datos con `async/await`.
+
 ### Enrique Montero Acosta
 
 **Sprint 0:**
@@ -130,7 +226,20 @@ El proyecto se ha realizado en pareja entre Francisco Montero Acosta y Enrique M
 - Incorporación de la fecha a las tarjetas y destacado visual de las recetas recientes.
 - Modificación de la función de ordenación para ordenar las recetas por fecha, de más recientes a más antiguas.
 
-Aunque las tareas estén repartidas, hemos trabajado juntos durante todo el proyecto, ayudándonos y colaborando en el desarrollo de las funciones. Hemos realizado pruebas, revisiones y modificaciones conjuntamente. Por eso, aunque los commits aparezcan a nombre de una sola persona, los dos hemos participado y trabajado conjuntamente en el proyecto.
+**Sprint 2:**
+
+- Separación del código en los módulos de datos, lógica e interfaz.
+- Incorporación de `type="module"` para cargar la interfaz.
+- Creación de la clase `Receta` con su constructor y validación del tiempo mediante un setter.
+- Adaptación de las tarjetas para utilizar los métodos de la clase `Receta`.
+- Incorporación del método `esReciente()`.
+- Documentación de las clases y sus métodos mediante JSDoc.
+- Desarrollo del panel de estadísticas en la página.
+- Sustitución de los bucles en los cálculos de estadísticas por métodos de array y limpieza de la lógica.
+- Incorporación de la carga del fichero JSON mediante `fetch()`.
+- Creación del aviso para mostrar el estado de la carga de los datos.
+
+Hemos repartido las tareas durante las distintas sesiones del proyecto. Los commits del Sprint 2 aparecen a nombre de los dos integrantes y reflejan el trabajo realizado por cada uno. Además, hemos colaborado durante el desarrollo, ayudándonos y realizando pruebas y revisiones conjuntamente.
 
 ## Uso de la inteligencia artificial
 
