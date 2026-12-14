@@ -205,6 +205,55 @@ function pintarResumen(mostrados) {
     }
 }
 
+// ==========================================
+// SPRINT 3 - SESIÓN 21
+// RETO 3 - PARTE C2
+// UN SOLO ESCUCHADOR CON DELEGACIÓN
+// ==========================================
+
+// Buscamos el contenedor de las recetas.
+const contenedorListado = document.querySelector("#listado");
+
+// Buscamos dónde mostraremos el aviso de edición.
+const avisoEdicion = document.querySelector("#avisoEdicion");
+
+// Un único escuchador para todos los botones.
+// Aprovechamos el burbujeo para recibir sus clics.
+contenedorListado.addEventListener("click", (event) => {
+
+    // Buscamos hacia arriba el primer botón.
+    // Si no encuentra ninguno, closest devuelve null.
+    const boton = event.target.closest("button");
+
+    // Si el clic no ha sido en un botón, salimos.
+    if (boton === null) {
+        return;
+    }
+
+    // Obtenemos el ID del botón.
+    // dataset devuelve texto, por eso usamos Number().
+    const id = Number(boton.dataset.id);
+
+    // Comprobamos qué acción tiene el botón.
+    if (boton.dataset.accion === "eliminar") {
+
+        // Eliminamos la receta utilizando la clase gestora.
+        recetario.eliminar(id);
+
+        // Actualizamos el listado, el resumen y las estadísticas.
+        actualizar();
+
+    } else if (boton.dataset.accion === "editar") {
+
+        // Buscamos la receta que tiene el ID del botón.
+        const receta = recetario.listar().find((elemento) => elemento.id === id);
+
+        // Mostramos el nombre de la receta que vamos a editar.
+        if (receta !== undefined) {
+            avisoEdicion.textContent = "Editando... " + receta.nombre;
+        }
+    }
+});
 
 // Escuchamos lo que escribimos en el buscador.
 const buscador = document.querySelector("#buscador");
