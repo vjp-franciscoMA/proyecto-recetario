@@ -69,8 +69,24 @@ function crearTarjeta(elemento) {
         tarjeta.classList.add("reciente");
     }
 
-    // Añadimos todos los datos a la tarjeta.
-    tarjeta.append(titulo, datos, fecha);
+    // SPRINT 3 - SESIÓN 21
+    // RETO 3 - PARTE C1
+    // AÑADIR BOTONES EDITAR Y ELIMINAR
+
+    // Creamos el botón Editar.
+    const botonEditar = document.createElement("button");
+    botonEditar.textContent = "Editar";
+    botonEditar.dataset.accion = "editar";
+    botonEditar.dataset.id = elemento.id;
+
+    // Creamos el botón Eliminar.
+    const botonEliminar = document.createElement("button");
+    botonEliminar.textContent = "Eliminar";
+    botonEliminar.dataset.accion = "eliminar";
+    botonEliminar.dataset.id = elemento.id;
+
+    // Añadimos los datos y los botones a la tarjeta.
+    tarjeta.append(titulo, datos, fecha, botonEditar, botonEliminar);
 
     return tarjeta;
 }
